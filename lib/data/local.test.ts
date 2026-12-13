@@ -7,6 +7,7 @@ import {
   LOCAL_SESSION_TTL_MS,
   parseLocalSession,
 } from "./local"
+import { runRepositoryContract } from "./repository.contract"
 
 /** 以 Map 模擬瀏覽器的 localStorage */
 function memoryStorage(): Storage {
@@ -93,3 +94,12 @@ describe("本機管理資料操作", () => {
     await expect(repos.quizzes.listAll()).rejects.toThrow("權限不足")
   })
 })
+
+runRepositoryContract("local（localStorage）", async () => ({
+  repos,
+  signInAdmin: () => repos.auth.signIn(LOCAL_DEMO_ADMIN.email, LOCAL_DEMO_ADMIN.password),
+  async seedRawQuiz(id, raw) {
+    const stored = JSON.parse(localStorage.getItem(QUIZZES_KEY) ?? "[]")
+    localStorage.setItem(QUIZZES_KEY, JSON.stringify([...stored, { ...raw, id }]))
+  },
+}))

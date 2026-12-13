@@ -25,6 +25,8 @@ import {
 import { auth, db } from "@/lib/firebase/client"
 import type { Quiz, QuizDraft } from "@/lib/quiz/types"
 import { isPlayableQuiz } from "@/lib/quiz/validation"
+import { PERMISSION_DENIED } from "./messages"
+import { normalizeDraftForWrite, normalizeStoredQuiz } from "./normalize"
 import { sortByUpdatedDesc } from "./serialize"
 import {
   DataError,
@@ -44,34 +46,19 @@ function toMillis(value: unknown): number | null {
 }
 
 function fromFirestore(id: string, data: DocumentData): Quiz {
-  return {
-    id,
-    title: String(data.title ?? ""),
-    description: String(data.description ?? ""),
-    category:
-      typeof data.category === "string"
-        ? data.category
-        : data.category === undefined
-          ? "未分類"
-          : "",
-    published: data.published === true,
-    results: Array.isArray(data.results) ? data.results : [],
-    questions: Array.isArray(data.questions) ? data.questions : [],
+  return normalizeStoredQuiz(id, {
+    ...data,
     createdAt: toMillis(data.createdAt),
     updatedAt: toMillis(data.updatedAt),
-  }
+  })
 }
 
 /** 寫入 Firestore 的欄位；resultIds 供安全規則驗證作答結果是否合法 */
 function toFirestore(draft: QuizDraft) {
+  const normalized = normalizeDraftForWrite(draft)
   return {
-    title: draft.title.trim(),
-    description: draft.description.trim(),
-    category: draft.category.trim(),
-    published: draft.published,
-    results: draft.results,
-    questions: draft.questions,
-    resultIds: draft.results.map((r) => r.id),
+    ...normalized,
+    resultIds: normalized.results.map((r) => r.id),
     updatedAt: serverTimestamp(),
   }
 }
@@ -82,7 +69,7 @@ function isPermissionDenied(error: unknown): boolean {
 
 function wrap(error: unknown, message: string): DataError {
   if (isPermissionDenied(error)) {
-    return new DataError("權限不足：請確認你已用管理員帳號登入", { cause: error })
+    return new DataError(PERMISSION_DENIED, { cause: error })
   }
   return new DataError(message, { cause: error })
 }
