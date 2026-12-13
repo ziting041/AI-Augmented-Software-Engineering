@@ -8,6 +8,7 @@
 | 本次執行的重構 | 項目 2：本機版和 Firebase 版的資料存取行為不一致 → [issue #12](https://github.com/ziting041/AI-Augmented-Software-Engineering/issues/12) |
 | 重構前還原點 | git tag `pre-refactor-2026-11-30` → commit `8eb2f57` |
 | 重構分支 | `refactor/unify-repository-normalization` |
+| Pull Request | [#13](https://github.com/ziting041/AI-Augmented-Software-Engineering/pull/13)（CI 全部通過） |
 | 驗證日期 | 2026-12-13 |
 
 ## 目錄
@@ -497,7 +498,7 @@ $ git diff --stat -- tests lib/data/local.test.ts
 | 本機版記錄未發布測驗或不存在的 `resultId` 時被拒，不寫入 | ✅ | contract 案例 4、5（統計數為 0） |
 | 新增 Vitest 並標註 AC 編號 | ✅ | 圖 8-4 |
 | 既有測試不修改就通過 | ✅ | 8.2 的 `git diff --stat` |
-| 8 個指令全部通過 | ✅ | 圖 8-2 |
+| 8 個指令全部通過 | ✅ | 圖 8-2（本機）、圖 8-10（CI） |
 
 ### 8.6 資料庫影響
 
@@ -509,6 +510,28 @@ $ git diff --stat -- tests lib/data/local.test.ts
 | 需不需要資料遷移？ | 不需要 |
 | 出問題能不能還原？ | 程式碼：`pre-refactor-2026-11-30`；資料：`backups/firestore-2026-11-30T02-06-09-553Z/` |
 
+### 8.7 CI／CD 驗證（GitHub Actions）
+
+重構以 [PR #13](https://github.com/ziting041/AI-Augmented-Software-Engineering/pull/13) 送出。專案的 CI（`.github/workflows/ci.yml`）在每個 PR 上，於乾淨的 Ubuntu 環境重新安裝依賴（`npm ci`、Playwright Chromium、Java 21），再依序執行同樣的 8 項檢查，結果和本機一致：
+
+| 檢查 | CI 結果 |
+| --- | --- |
+| `lint`、`typecheck`、`build` | ✅ |
+| `check:ac` | ✅ 69 個測試對應 32 條 AC |
+| `test:unit` | ✅ 9 檔、53 個測試 |
+| `test:rules` | ✅ 5 個測試 |
+| `test:e2e` | ✅ 16 個測試 |
+| `test:e2e:firebase` | ✅ 5 個測試 |
+| 總耗時 | 3 分 28 秒 |
+
+![PR #13](images/refactor/github-pr-13.png)
+
+> 圖 8-9：PR #13。說明重構內容與驗證結果，並連結 issue #12（合併後自動關閉）。
+
+![GitHub Actions CI 執行結果](images/refactor/github-ci-run.png)
+
+> 圖 8-10：PR #13 的 CI 執行結果，所有步驟都通過（標題中的 #12 是 CI 執行編號）。
+
 ---
 
 ## 9. 結論與後續
@@ -517,7 +540,8 @@ $ git diff --stat -- tests lib/data/local.test.ts
 
 - 本機版和 Firebase 版改用同一套正規化規則與作答驗證，3 個已知分歧全部消除。
 - 新增 14 個測試，並證明它們在舊程式碼上會失敗、在新程式碼上會通過。
-- 既有 8 項自動化檢查重構前後都全綠，既有測試 0 行修改，Firebase 版行為不變，正式資料不需遷移。
+- 既有 8 項自動化檢查重構前後都全綠（本機與 CI 都通過），既有測試 0 行修改，Firebase 版行為不變，正式資料不需遷移。
+- 實際操作網站：作答、看結果、管理員新增測驗、查看統計都正常。
 - 重構前完成資料庫唯讀備份與相容性檢查，以及 git 還原點。
 
 **後續工作**
