@@ -1,0 +1,26 @@
+# 依檔案路徑自動指派審查者。後面的規則優先於前面的規則。
+# 每條規則都列兩個人：作者本人是擁有者時，另一個人可以審查。
+# 角色見 docs/TEAM.md。
+
+# 預設：5 號審查所有程式
+*                               @pinyunlin @Cindyisdead
+
+# 2 號：規範、合約、CI/CD
+/AGENTS.md                      @Cindyisdead @pinyunlin
+/CLAUDE.md                      @Cindyisdead @pinyunlin
+/GEMINI.md                      @Cindyisdead @pinyunlin
+/ARCHITECTURE.md                @Cindyisdead @pinyunlin
+/CONTRIBUTING.md                @Cindyisdead @pinyunlin
+/.github/                       @Cindyisdead @pinyunlin
+/.agents/                       @Cindyisdead @pinyunlin
+/docs/                          @Cindyisdead @pinyunlin
+/lib/core/                      @Cindyisdead @pinyunlin
+/lib/data/                      @Cindyisdead @pinyunlin
+/firestore.rules                @Cindyisdead @pinyunlin
+/firebase.json                  @Cindyisdead @pinyunlin
+/eslint.config.mjs              @Cindyisdead @pinyunlin
+/package.json                   @Cindyisdead @pinyunlin
+/package-lock.json              @Cindyisdead @pinyunlin
+
+# 1 號：需求文件
+/docs/user-stories.md           @ziting041 @Cindyisdead
