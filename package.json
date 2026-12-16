@@ -12,7 +12,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "check:ac": "node scripts/check-ac-coverage.mjs",
     "test:rules": "firebase emulators:exec --only firestore --project demo-quiz-site \"vitest run --config vitest.rules.config.mts\"",
-    "test:e2e:firebase": "firebase emulators:exec --only auth,firestore --project demo-quiz-site \"playwright test --config playwright.firebase.config.ts\""
+    "test:e2e:firebase": "firebase emulators:exec --only auth,firestore --project demo-quiz-site \"playwright test --config playwright.firebase.config.ts\"",
+    "backup:firestore": "node --env-file-if-exists=.env scripts/backup-firestore.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",

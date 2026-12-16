@@ -52,3 +52,6 @@ next-env.d.ts
 
 # firebase emulators
 *-debug.log
+
+# 重構前資料備份（含正式環境作答紀錄，不進版控）
+/backups/

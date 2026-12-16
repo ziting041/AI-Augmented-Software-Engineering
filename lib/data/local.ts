@@ -4,6 +4,8 @@ import { createId } from "@/lib/quiz/editor"
 import { createSampleQuiz } from "@/lib/quiz/sample"
 import type { Quiz, QuizDraft } from "@/lib/quiz/types"
 import { isPlayableQuiz } from "@/lib/quiz/validation"
+import { PERMISSION_DENIED } from "./messages"
+import { canAcceptSubmission, normalizeDraftForWrite, normalizeStoredQuiz } from "./normalize"
 import { sortByUpdatedDesc } from "./serialize"
 import {
   DataError,
@@ -73,10 +75,9 @@ function loadQuizzes(): Quiz[] {
       { ...createSampleQuiz(), id: "sample", createdAt: now, updatedAt: now },
     ])
   }
-  return read<Quiz[]>(KEYS.quizzes, []).map((quiz) => ({
-    ...quiz,
-    category: typeof quiz.category === "string" ? quiz.category : "未分類",
-  }))
+  return read<Record<string, unknown>[]>(KEYS.quizzes, []).map((raw) =>
+    normalizeStoredQuiz(String(raw.id ?? ""), raw),
+  )
 }
 
 /** 每次操作都重新檢查，登入逾期後立即失效 */
@@ -85,7 +86,7 @@ function isSignedIn(): boolean {
 }
 
 function requireAdmin(): void {
-  if (!isSignedIn()) throw new DataError("權限不足：請確認你已用管理員帳號登入")
+  if (!isSignedIn()) throw new DataError(PERMISSION_DENIED)
 }
 
 const quizzes: QuizRepository = {
@@ -107,7 +108,7 @@ const quizzes: QuizRepository = {
     const id = createId()
     write(KEYS.quizzes, [
       ...loadQuizzes(),
-      { ...draft, category: draft.category.trim(), id, createdAt: now, updatedAt: now },
+      { ...normalizeDraftForWrite(draft), id, createdAt: now, updatedAt: now },
     ])
     return id
   },
@@ -119,7 +120,7 @@ const quizzes: QuizRepository = {
       KEYS.quizzes,
       all.map((q) =>
         q.id === id
-          ? { ...q, ...draft, category: draft.category.trim(), updatedAt: Date.now() }
+          ? { ...q, ...normalizeDraftForWrite(draft), updatedAt: Date.now() }
           : q,
       ),
     )
@@ -132,6 +133,9 @@ const quizzes: QuizRepository = {
 
 const submissions: SubmissionRepository = {
   async submit(quizId, resultId) {
+    // 與 firestore.rules 一致：只能記錄已發布測驗中存在的結果類型
+    const quiz = loadQuizzes().find((q) => q.id === quizId)
+    if (!canAcceptSubmission(quiz, resultId)) throw new DataError(PERMISSION_DENIED)
     const list = read<StoredSubmission[]>(KEYS.submissions, [])
     write(KEYS.submissions, [...list, { quizId, resultId, createdAt: Date.now() }])
   },
