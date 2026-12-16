@@ -2,6 +2,18 @@
 
 心理測驗網站：管理員出題，使用者作答並得到結果類型。技術規範請見 [ARCHITECTURE.md](ARCHITECTURE.md)。
 
+## 專案文件
+
+| 文件 | 內容 |
+| ---- | ---- |
+| [docs/TEAM.md](docs/TEAM.md) | 團隊分工與負責人 |
+| [docs/WORKFLOW.md](docs/WORKFLOW.md) | 協作流程：開票 → 實作 → 審查 → 驗收 |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Branch、commit、PR 規範 |
+| [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) | AC 寫法、完成的定義、審查與驗收方式 |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | 技術規範：領域劃分、介面合約、依賴規則 |
+| [docs/user-stories.md](docs/user-stories.md) | 需求與驗收條件 |
+| [AGENTS.md](AGENTS.md) | 給 AI agent 的規範與 skill 入口 |
+
 ## 開發環境設定
 
 ### 1. 安裝套件
@@ -66,10 +78,12 @@ npm run dev
 | `npm run check:ac`   | 檢查每個測試都對應 [驗收條件](docs/user-stories.md)    |
 | `npm run test:unit`  | 執行 Vitest 單元測試                                   |
 | `npm run test:e2e`   | 執行 Playwright E2E 測試（本機模式，port 3100）         |
+| `npm run test:rules` | 執行 Firestore 安全規則測試（需要 Java 21）             |
+| `npm run test:e2e:firebase` | 以 Firebase Emulator 執行 E2E 測試（需要 Java 21） |
 
 第一次跑 E2E 前需下載瀏覽器：`npx playwright install chromium`。
 
-所有變更請開分支並發 PR。GitHub Actions（`.github/workflows/ci.yml`）會自動執行 `lint`、`test:unit`、`test:e2e` 與 `build`；`typecheck`、`check:ac` 目前未納入 CI，開 PR 前請在本機執行。
+所有變更都要先開票、再開 branch，以 PR 合併，流程見 [docs/WORKFLOW.md](docs/WORKFLOW.md)。開 PR 前請執行 `npm run lint`、`npm run typecheck`、`npm run check:ac`、`npm run test:unit`、`npm run test:e2e`、`npm run build`；有 Java 21 時再執行規則與 Firebase Emulator 測試。
 
 ## Firebase
 
