@@ -1,0 +1,31 @@
+name: PR 格式
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  pr-format:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 檢查 PR 標題（Conventional Commits）
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(feat|fix|refactor|test|docs|ci|chore)(\((player|admin|core|data|rules|shared)\))?!?: .+'
+          if ! printf '%s' "$TITLE" | grep -Eq "$pattern"; then
+            echo "::error::PR 標題格式不符：「$TITLE」。格式為 <類型>(<範圍>): <簡述>，見 CONTRIBUTING.md。"
+            exit 1
+          fi
+
+      - name: 檢查 PR 內文有關聯 issue
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if ! printf '%s' "$BODY" | grep -Eiq '(closes|fixes|resolves|part of) #[0-9]+'; then
+            echo "::error::PR 內文沒有關聯 issue。請加上「Closes #N」或「Part of #N」，見 CONTRIBUTING.md。"
+            exit 1
+          fi
