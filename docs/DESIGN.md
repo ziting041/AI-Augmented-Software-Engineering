@@ -28,7 +28,7 @@
 
 ### 1.2 人格配色
 
-結果類型依順序循環使用 6 個顏色。用 `lib/quiz/emblem.ts` 的 `personaColorIndex()` 取得編號，再以 `var(--persona-N)` 使用：
+結果類型依順序循環使用 6 個顏色。用 `emblem.ts` 的 `personaColorIndex()` 取得編號（S1-4 後位於 `lib/player/`），再以 `var(--persona-N)` 使用：
 
 | Token | 對應顏色 |
 | ----- | -------- |
