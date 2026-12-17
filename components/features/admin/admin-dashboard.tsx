@@ -12,7 +12,7 @@ import { toUserMessage } from "@/lib/core/contracts"
 import { useRepositoryData } from "@/lib/data/hooks"
 import { missingSeedQuizzes } from "@/lib/quiz/seeds"
 import type { Quiz } from "@/lib/core/types"
-import { EmptyState, ErrorState, LoadingState } from "../status-message"
+import { EmptyState, ErrorState, LoadingState } from "@/components/shared/status-message"
 
 export function AdminDashboard() {
   const state = useRepositoryData("admin-quizzes", (repos) => repos.quizzes.listAll())

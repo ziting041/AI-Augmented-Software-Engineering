@@ -8,7 +8,7 @@ import { Button, buttonVariants } from "@/components/ui/button"
 import { getRepositories } from "@/lib/data"
 import { resolveAdminAccess } from "@/lib/data/admin-access"
 import { useAdminSession } from "@/lib/data/hooks"
-import { EmptyState, ErrorState, LoadingState } from "../status-message"
+import { EmptyState, ErrorState, LoadingState } from "@/components/shared/status-message"
 
 /**
  * 管理頁面的畫面守門。真正的權限檢查在 Firestore 安全規則，
