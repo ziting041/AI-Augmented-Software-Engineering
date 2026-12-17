@@ -94,7 +94,7 @@ scripts/                     開發工具（AC 對齊檢查、Firestore 備份�
 | `lib/data/firebase.ts` 的 `wrap`、`isPermissionDenied` | `lib/data/firebase-errors.ts` | ✅ S1-1 |
 | `lib/data/local.ts` 的 `read`、`write` | `lib/data/local-storage.ts` | ✅ S1-1 |
 | `lib/data/single-flight.ts`（＋test） | 留在 `lib/data/` | — |
-| `components/features/site-header.tsx`、`site-footer.tsx`、`status-message.tsx` | `components/shared/` | S1-2（5 號） |
+| `components/features/site-header.tsx`、`site-footer.tsx`、`status-message.tsx` | `components/shared/` | ✅ S1-2（5 號） |
 | `lib/quiz/editor.ts`、`stats.ts`、`seeds.ts` | `lib/admin/` | S1-3（B） |
 | `lib/data/admin-access.ts`（＋test）、`normalize.ts`（＋test）、`serialize.ts` | `lib/admin/` | S1-3 |
 | `lib/data/firebase.ts`、`local.ts` 中的 quizzes、auth 實作 | `lib/admin/data/`（`lib/data/firebase.ts`、`local.ts` 改為只負責組合） | S1-3 |
