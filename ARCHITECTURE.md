@@ -145,7 +145,8 @@ scripts/                     開發工具（AC 對齊檢查、Firestore 備份�
 | `lib/admin/` | `lib/core/`、`lib/data/` 的工具 | `lib/player/` |
 | `components/player/` | `lib/core/`、`lib/data`（`index`、`hooks`）、`lib/player/`、`components/ui/`、`components/shared/` | `lib/admin/`、`components/admin/`、任何 `*/data/` 實作、`firebase-client` |
 | `components/admin/` | 同上，把 player 換成 admin | `lib/player/`、`components/player/`、任何 `*/data/` 實作、`firebase-client` |
-| `components/shared/`、`components/ui/` | `lib/utils.ts`、`lib/core/` | 兩個領域 |
+| `components/shared/` | `lib/utils.ts`、`lib/core/`、`components/ui/` | 兩個領域 |
+| `components/ui/` | `lib/utils.ts`、`lib/core/` | 兩個領域、`components/shared/` |
 
 Sprint 1 結束後，以上規則由 ESLint（`eslint.config.mjs` 的 `no-restricted-imports`）在 CI 中強制檢查。
 

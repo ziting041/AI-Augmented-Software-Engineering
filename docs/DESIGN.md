@@ -156,4 +156,4 @@
 - **自訂 font-family**：不可寫 `style={{ fontFamily }}` 或 `font-['…']`，只用第 2 節的字族 class。
 - **不經 `cn()` 合併 className**：元件接受 `className` 時，用 `cn()`（`@/lib/utils`）合併，不要用字串相加或樣板字串，否則 Tailwind class 衝突時結果不可預期。
 - **自己寫載入、錯誤、空狀態**：一律用第 4 節的 `status-message` 元件。
-- **在 `components/ui/`、`components/shared/` 放業務邏輯或 import 領域程式**：依 `ARCHITECTURE.md` §6，只能 import `lib/utils.ts` 與 `lib/core/`。
+- **在 `components/ui/`、`components/shared/` 放業務邏輯或 import 領域程式**：依 `ARCHITECTURE.md` §6，`components/ui/` 只能 import `lib/utils.ts` 與 `lib/core/`；`components/shared/` 另外可以 import `components/ui/`，但 `components/ui/` 不可反過來 import `components/shared/`。
