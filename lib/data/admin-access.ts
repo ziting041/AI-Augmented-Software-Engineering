@@ -1,4 +1,4 @@
-import type { AdminSession } from "./types"
+import type { AdminSession } from "@/lib/core/contracts"
 
 /**
  * 管理後台的存取判斷（畫面層）。真正的資料保護在 Firestore 安全規則與 repository 實作。

@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest"
 
-import { createSampleQuiz } from "@/lib/quiz/sample"
-import type { Quiz } from "@/lib/quiz/types"
-import { isPlayableQuiz } from "@/lib/quiz/validation"
-import { PERMISSION_DENIED, UNCATEGORIZED } from "./messages"
+import { createSampleQuiz } from "@/lib/core/sample"
+import type { Quiz } from "@/lib/core/types"
+import { isPlayableQuiz } from "@/lib/core/validation"
+import { PERMISSION_DENIED, UNCATEGORIZED } from "@/lib/core/messages"
 import { canAcceptSubmission, normalizeDraftForWrite, normalizeStoredQuiz } from "./normalize"
 
 function storedQuiz(overrides: Record<string, unknown> = {}): Record<string, unknown> {

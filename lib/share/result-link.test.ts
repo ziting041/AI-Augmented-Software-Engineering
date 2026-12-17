@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 
-import { createSampleQuiz } from "@/lib/quiz/sample"
-import type { Answers, Quiz } from "@/lib/quiz/types"
+import { createSampleQuiz } from "@/lib/core/sample"
+import type { Answers, Quiz } from "@/lib/core/types"
 import { createResultLink, readSharedResult } from "./result-link"
 
 const quiz: Quiz = {

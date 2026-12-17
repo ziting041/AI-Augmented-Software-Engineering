@@ -1,4 +1,4 @@
-import type { Answers, Question, QuizDraft, ResultType } from "./types"
+import type { Answers, Question, QuizDraft, ResultType } from "@/lib/core/types"
 
 /** 單選題需剛好選一個，多選題至少選一個；選項必須屬於該題 */
 export function isQuestionAnswered(

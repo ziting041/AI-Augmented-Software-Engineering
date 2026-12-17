@@ -1,5 +1,5 @@
 // 測驗編輯器使用的純函式：每個函式都回傳新的 QuizDraft，不修改原物件。
-import type { Option, Question, QuestionType, QuizDraft, ResultType } from "./types"
+import type { Option, Question, QuestionType, QuizDraft, ResultType } from "@/lib/core/types"
 
 export function createId(): string {
   return crypto.randomUUID()

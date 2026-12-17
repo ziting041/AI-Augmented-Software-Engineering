@@ -1,23 +1,16 @@
 import { describe, expect, it } from "vitest"
 
-import { createEmptyQuiz, setOptionScore, updateOptionText, updateQuestion, updateQuizFields, updateResult } from "./editor"
 import { createSampleQuiz } from "./sample"
 import type { QuizDraft } from "./types"
 import { isPlayableQuiz, validateQuiz } from "./validation"
 
 function filledQuiz(): QuizDraft {
-  let draft = createEmptyQuiz()
-  draft = updateQuizFields(draft, { title: "小測驗", category: "個性探索" })
-  draft.results.forEach((r, i) => {
-    draft = updateResult(draft, r.id, { title: `結果 ${i + 1}` })
-  })
-  const q = draft.questions[0]
-  draft = updateQuestion(draft, q.id, { text: "題目" })
-  q.options.forEach((o, i) => {
-    draft = updateOptionText(draft, q.id, o.id, `選項 ${i + 1}`)
-    draft = setOptionScore(draft, q.id, o.id, draft.results[i].id, 1)
-  })
-  return draft
+  const sample = createSampleQuiz()
+  return {
+    ...sample,
+    title: "小測驗",
+    questions: [{ ...sample.questions[0], text: "題目" }],
+  }
 }
 
 describe("validateQuiz", () => {

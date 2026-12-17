@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest"
 
 import { filterQuizzes, listQuizCategories } from "./catalog"
-import { createSampleQuiz } from "./sample"
-import type { Quiz } from "./types"
+import { createSampleQuiz } from "@/lib/core/sample"
+import type { Quiz } from "@/lib/core/types"
 
 const sample = createSampleQuiz()
 const quizzes: Quiz[] = [

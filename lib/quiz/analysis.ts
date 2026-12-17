@@ -1,6 +1,6 @@
 // 結果頁使用的分析：全部由作答資料計算，不依賴 AI。
 import { tallyScores } from "./scoring"
-import type { Answers, Option, Question, QuizDraft, ResultType } from "./types"
+import type { Answers, Option, Question, QuizDraft, ResultType } from "@/lib/core/types"
 
 export interface ResultScore {
   result: ResultType

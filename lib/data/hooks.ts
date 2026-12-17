@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react"
 
 import { getRepositories } from "./index"
 import { createSingleFlight } from "./single-flight"
-import { toUserMessage, type AdminSession, type Repositories } from "./types"
+import { toUserMessage, type AdminSession, type Repositories } from "@/lib/core/contracts"
 
 export type AsyncState<T> =
   | { status: "loading" }

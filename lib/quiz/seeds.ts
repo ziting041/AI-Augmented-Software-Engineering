@@ -1,7 +1,7 @@
 // 範例測驗集：管理員可一鍵匯入；本機模式也以此作為預設資料。
 // 每份測驗的第 i 個選項都對應第 i 個結果類型，確保每種結果都有機會出現（見 seeds.test.ts）。
-import { createSampleQuiz } from "./sample"
-import type { QuizDraft } from "./types"
+import { createSampleQuiz } from "@/lib/core/sample"
+import type { QuizDraft } from "@/lib/core/types"
 
 function dreamColorQuiz(): QuizDraft {
   return {

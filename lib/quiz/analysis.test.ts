@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import { explainResult, rankResults, splitTitle } from "./analysis"
-import { createSampleQuiz } from "./sample"
+import { createSampleQuiz } from "@/lib/core/sample"
 import { determineResult } from "./scoring"
 
 const sample = createSampleQuiz()

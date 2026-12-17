@@ -1,8 +1,8 @@
 // 讀寫資料時的正規化規則，local 與 firebase 兩個實作共用。
 // 以 Firebase 版原本的行為為準（見 docs/refactor-assessment.md 項目 2），本身不依賴 Firebase SDK：
 // 時間戳由各實作先轉成毫秒再傳入。
-import type { Quiz, QuizDraft } from "@/lib/quiz/types"
-import { UNCATEGORIZED } from "./messages"
+import type { Quiz, QuizDraft } from "@/lib/core/types"
+import { UNCATEGORIZED } from "@/lib/core/messages"
 
 /** 儲存層讀出的原始資料；createdAt／updatedAt 應已轉成毫秒（無法轉換時為 null） */
 export type StoredQuizData = Record<string, unknown>

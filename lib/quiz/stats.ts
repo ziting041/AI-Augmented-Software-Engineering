@@ -1,4 +1,4 @@
-import type { ResultType } from "./types"
+import type { ResultType } from "@/lib/core/types"
 
 export interface ResultStat {
   result: ResultType

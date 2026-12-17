@@ -6,7 +6,7 @@ import { RotateCcw } from "lucide-react"
 
 import { explainResult, rankResults, splitTitle } from "@/lib/quiz/analysis"
 import { buildEmblem, personaColorIndex } from "@/lib/quiz/emblem"
-import type { Answers, Quiz, ResultType } from "@/lib/quiz/types"
+import type { Answers, Quiz, ResultType } from "@/lib/core/types"
 import { cn } from "@/lib/utils"
 import { PersonaEmblem } from "../persona-emblem"
 import { ResultActions } from "./result-actions"
