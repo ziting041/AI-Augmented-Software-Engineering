@@ -7,7 +7,7 @@ import {
   selectOption,
   tallyScores,
 } from "./scoring"
-import type { Question, QuizDraft } from "./types"
+import type { Question, QuizDraft } from "@/lib/core/types"
 
 const single: Question = {
   id: "s",

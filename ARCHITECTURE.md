@@ -85,14 +85,14 @@ scripts/                     開發工具（AC 對齊檢查、Firestore 備份�
 
 | 目前位置 | 目標位置 | 任務 |
 | -------- | -------- | ---- |
-| `lib/quiz/types.ts` | `lib/core/types.ts` | S1-1（2 號） |
-| `lib/quiz/validation.ts`（＋test） | `lib/core/validation.ts` | S1-1 |
-| `lib/data/types.ts` | `lib/core/contracts.ts` | S1-1 |
-| `lib/data/messages.ts` | `lib/core/messages.ts` | S1-1 |
-| `lib/quiz/sample.ts` | `lib/core/sample.ts` | S1-1 |
-| `lib/firebase/client.ts` | `lib/data/firebase-client.ts` | S1-1 |
-| `lib/data/firebase.ts` 的 `wrap`、`isPermissionDenied` | `lib/data/firebase-errors.ts` | S1-1 |
-| `lib/data/local.ts` 的 `read`、`write` | `lib/data/local-storage.ts` | S1-1 |
+| `lib/quiz/types.ts` | `lib/core/types.ts` | ✅ S1-1（2 號） |
+| `lib/quiz/validation.ts`（＋test） | `lib/core/validation.ts` | ✅ S1-1 |
+| `lib/data/types.ts` | `lib/core/contracts.ts` | ✅ S1-1 |
+| `lib/data/messages.ts` | `lib/core/messages.ts` | ✅ S1-1 |
+| `lib/quiz/sample.ts` | `lib/core/sample.ts` | ✅ S1-1 |
+| `lib/firebase/client.ts` | `lib/data/firebase-client.ts` | ✅ S1-1 |
+| `lib/data/firebase.ts` 的 `wrap`、`isPermissionDenied` | `lib/data/firebase-errors.ts` | ✅ S1-1 |
+| `lib/data/local.ts` 的 `read`、`write` | `lib/data/local-storage.ts` | ✅ S1-1 |
 | `lib/data/single-flight.ts`（＋test） | 留在 `lib/data/` | — |
 | `components/features/site-header.tsx`、`site-footer.tsx`、`status-message.tsx` | `components/shared/` | S1-2（5 號） |
 | `lib/quiz/editor.ts`、`stats.ts`、`seeds.ts` | `lib/admin/` | S1-3（B） |

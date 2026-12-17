@@ -1,4 +1,4 @@
-import type { Quiz } from "./types"
+import type { Quiz } from "@/lib/core/types"
 
 export interface QuizFilters {
   search: string

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
-import { createSampleQuiz } from "@/lib/quiz/sample"
+import { createSampleQuiz } from "@/lib/core/sample"
 import {
   createLocalRepositories,
   LOCAL_DEMO_ADMIN,

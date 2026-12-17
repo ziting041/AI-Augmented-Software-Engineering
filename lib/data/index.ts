@@ -1,6 +1,4 @@
-import type { Repositories } from "./types"
-
-export * from "./types"
+import type { Repositories } from "@/lib/core/contracts"
 
 let repositories: Promise<Repositories> | null = null
 

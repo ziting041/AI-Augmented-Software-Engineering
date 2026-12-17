@@ -4,7 +4,7 @@ import { useMemo } from "react"
 import { ArrowRight } from "lucide-react"
 
 import { buildEmblem } from "@/lib/quiz/emblem"
-import type { Quiz } from "@/lib/quiz/types"
+import type { Quiz } from "@/lib/core/types"
 import { PersonaEmblem } from "../persona-emblem"
 
 export function QuizCover({ quiz, onStart }: { quiz: Quiz; onStart: () => void }) {

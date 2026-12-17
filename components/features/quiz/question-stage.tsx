@@ -7,7 +7,7 @@ import { ChoiceCheckbox, ChoiceRadio } from "@/components/ui/choice"
 import { RadioGroup } from "@/components/ui/radio-group"
 import { optionIndexFromKey, optionMarker } from "@/lib/quiz/keyboard"
 import { isQuestionAnswered } from "@/lib/quiz/scoring"
-import type { Quiz } from "@/lib/quiz/types"
+import type { Quiz } from "@/lib/core/types"
 import { cn } from "@/lib/utils"
 
 const pad = (n: number) => String(n).padStart(2, "0")

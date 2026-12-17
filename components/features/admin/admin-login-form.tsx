@@ -14,7 +14,8 @@ import {
 } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { getRepositories, toUserMessage } from "@/lib/data"
+import { getRepositories } from "@/lib/data"
+import { toUserMessage } from "@/lib/core/contracts"
 import { useAdminSession, useBackend } from "@/lib/data/hooks"
 import { LOCAL_DEMO_ADMIN } from "@/lib/data/local"
 

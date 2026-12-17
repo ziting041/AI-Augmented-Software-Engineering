@@ -7,10 +7,11 @@ import { BarChart3, Eye, Pencil, Plus, Trash2, Wand2 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Card, CardAction, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { getRepositories, toUserMessage } from "@/lib/data"
+import { getRepositories } from "@/lib/data"
+import { toUserMessage } from "@/lib/core/contracts"
 import { useRepositoryData } from "@/lib/data/hooks"
 import { missingSeedQuizzes } from "@/lib/quiz/seeds"
-import type { Quiz } from "@/lib/quiz/types"
+import type { Quiz } from "@/lib/core/types"
 import { EmptyState, ErrorState, LoadingState } from "../status-message"
 
 export function AdminDashboard() {

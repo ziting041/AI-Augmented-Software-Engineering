@@ -3,9 +3,9 @@
 // （Firebase 這一側由 tests/firestore.rules.ts 與 tests/e2e-firebase/ 把關）。
 import { beforeEach, describe, expect, it } from "vitest"
 
-import { createSampleQuiz } from "@/lib/quiz/sample"
-import { PERMISSION_DENIED, UNCATEGORIZED } from "./messages"
-import type { Repositories } from "./types"
+import { createSampleQuiz } from "@/lib/core/sample"
+import { PERMISSION_DENIED, UNCATEGORIZED } from "@/lib/core/messages"
+import type { Repositories } from "@/lib/core/contracts"
 
 export interface ContractHarness {
   repos: Repositories

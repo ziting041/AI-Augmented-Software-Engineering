@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { createEmptyQuiz, setOptionScore, updateOptionText, updateQuestion, updateQuizFields, updateResult } from "./editor"
+import { createEmptyQuiz, setOptionScore, updateOptionText, updateQuestion, updateQuizFields, updateResult } from "@/lib/quiz/editor"
 import { createSampleQuiz } from "./sample"
 import type { QuizDraft } from "./types"
 import { isPlayableQuiz, validateQuiz } from "./validation"

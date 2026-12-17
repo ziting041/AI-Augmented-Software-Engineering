@@ -1,4 +1,4 @@
-import type { Quiz, QuizDraft } from "@/lib/quiz/types"
+import type { Quiz, QuizDraft } from "./types"
 
 export interface QuizRepository {
   /** 所有已發布的測驗（任何人可讀） */

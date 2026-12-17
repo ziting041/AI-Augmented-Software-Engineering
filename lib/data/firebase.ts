@@ -22,10 +22,10 @@ import {
   type DocumentData,
 } from "firebase/firestore"
 
-import { auth, db } from "@/lib/firebase/client"
-import type { Quiz, QuizDraft } from "@/lib/quiz/types"
-import { isPlayableQuiz } from "@/lib/quiz/validation"
-import { PERMISSION_DENIED } from "./messages"
+import { auth, db } from "@/lib/data/firebase-client"
+import type { Quiz, QuizDraft } from "@/lib/core/types"
+import { isPlayableQuiz } from "@/lib/core/validation"
+import { isPermissionDenied, wrap } from "./firebase-errors"
 import { normalizeDraftForWrite, normalizeStoredQuiz } from "./normalize"
 import { sortByUpdatedDesc } from "./serialize"
 import {
@@ -35,7 +35,7 @@ import {
   type QuizRepository,
   type Repositories,
   type SubmissionRepository,
-} from "./types"
+} from "@/lib/core/contracts"
 
 const QUIZZES = "quizzes"
 const SUBMISSIONS = "submissions"
@@ -61,17 +61,6 @@ function toFirestore(draft: QuizDraft) {
     resultIds: normalized.results.map((r) => r.id),
     updatedAt: serverTimestamp(),
   }
-}
-
-function isPermissionDenied(error: unknown): boolean {
-  return error instanceof FirebaseError && error.code === "permission-denied"
-}
-
-function wrap(error: unknown, message: string): DataError {
-  if (isPermissionDenied(error)) {
-    return new DataError(PERMISSION_DENIED, { cause: error })
-  }
-  return new DataError(message, { cause: error })
 }
 
 const quizzes: QuizRepository = {
