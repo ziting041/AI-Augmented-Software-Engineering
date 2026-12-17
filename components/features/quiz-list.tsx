@@ -9,7 +9,7 @@ import { useRepositoryData } from "@/lib/data/hooks"
 import { filterQuizzes, listQuizCategories } from "@/lib/quiz/catalog"
 import { buildEmblem } from "@/lib/quiz/emblem"
 import { PersonaEmblem } from "./persona-emblem"
-import { EmptyState, ErrorState, LoadingState } from "./status-message"
+import { EmptyState, ErrorState, LoadingState } from "@/components/shared/status-message"
 
 /** 依題數粗估作答時間（每題約 20 秒） */
 function estimateMinutes(questionCount: number) {

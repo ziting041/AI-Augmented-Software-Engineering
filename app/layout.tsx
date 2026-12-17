@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Fraunces, Geist, Geist_Mono, Noto_Serif_TC } from "next/font/google";
 
-import { SiteFooter } from "@/components/features/site-footer";
-import { SiteHeader } from "@/components/features/site-header";
+import { SiteFooter } from "@/components/shared/site-footer";
+import { SiteHeader } from "@/components/shared/site-header";
 import "./globals.css";
 
 const geistSans = Geist({

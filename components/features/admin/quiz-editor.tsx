@@ -25,7 +25,7 @@ import { useRepositoryData } from "@/lib/data/hooks"
 import * as edit from "@/lib/quiz/editor"
 import type { Question, QuestionType, QuizDraft } from "@/lib/core/types"
 import { LIMITS, validateQuiz } from "@/lib/core/validation"
-import { EmptyState, ErrorState, LoadingState } from "../status-message"
+import { EmptyState, ErrorState, LoadingState } from "@/components/shared/status-message"
 
 /** quizId 省略時為新增模式 */
 export function QuizEditor({ quizId }: { quizId?: string }) {

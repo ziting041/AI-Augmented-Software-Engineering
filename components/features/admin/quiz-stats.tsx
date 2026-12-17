@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/card"
 import { useRepositoryData } from "@/lib/data/hooks"
 import { summarizeStats } from "@/lib/quiz/stats"
-import { EmptyState, ErrorState, LoadingState } from "../status-message"
+import { EmptyState, ErrorState, LoadingState } from "@/components/shared/status-message"
 
 export function QuizStats({ quizId }: { quizId: string }) {
   const state = useRepositoryData(`stats:${quizId}`, async (repos) => {

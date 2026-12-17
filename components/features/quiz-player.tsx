@@ -13,7 +13,7 @@ import { readSharedResult } from "@/lib/share/result-link"
 import { QuestionStage } from "./quiz/question-stage"
 import { QuizCover } from "./quiz/quiz-cover"
 import { ResultSpread } from "./quiz/result-spread"
-import { EmptyState, ErrorState, LoadingState } from "./status-message"
+import { EmptyState, ErrorState, LoadingState } from "@/components/shared/status-message"
 
 export function QuizPlayer({
   quizId,
