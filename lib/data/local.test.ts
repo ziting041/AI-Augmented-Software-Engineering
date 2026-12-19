@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
+import { LOCAL_DEMO_ADMIN } from "@/lib/admin/demo-account"
 import { createSampleQuiz } from "@/lib/core/sample"
 import {
   createLocalRepositories,
-  LOCAL_DEMO_ADMIN,
   LOCAL_SESSION_TTL_MS,
   parseLocalSession,
 } from "./local"

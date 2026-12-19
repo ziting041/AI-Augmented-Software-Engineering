@@ -1,5 +1,6 @@
 // localStorage 實作：僅供 E2E 測試與離線展示（NEXT_PUBLIC_DATA_BACKEND=local）。
 // 資料只存在目前的瀏覽器，示範管理員帳號也只在本機模式有效，不具任何安全性。
+import { LOCAL_DEMO_ADMIN } from "@/lib/admin/demo-account"
 import { createId } from "@/lib/admin/editor"
 import { createSampleQuiz } from "@/lib/core/sample"
 import type { Quiz, QuizDraft } from "@/lib/core/types"
@@ -16,11 +17,6 @@ import {
   type Repositories,
   type SubmissionRepository,
 } from "@/lib/core/contracts"
-
-export const LOCAL_DEMO_ADMIN = {
-  email: "admin@example.com",
-  password: "admin1234",
-} as const
 
 const KEYS = {
   quizzes: "quiz-site:quizzes",
