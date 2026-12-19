@@ -12,7 +12,7 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { useRepositoryData } from "@/lib/data/hooks"
-import { summarizeStats } from "@/lib/quiz/stats"
+import { summarizeStats } from "@/lib/admin/stats"
 import { EmptyState, ErrorState, LoadingState } from "@/components/shared/status-message"
 
 export function QuizStats({ quizId }: { quizId: string }) {

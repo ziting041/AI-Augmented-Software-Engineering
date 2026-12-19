@@ -1,13 +1,13 @@
 // localStorage 實作：僅供 E2E 測試與離線展示（NEXT_PUBLIC_DATA_BACKEND=local）。
 // 資料只存在目前的瀏覽器，示範管理員帳號也只在本機模式有效，不具任何安全性。
-import { createId } from "@/lib/quiz/editor"
+import { createId } from "@/lib/admin/editor"
 import { createSampleQuiz } from "@/lib/core/sample"
 import type { Quiz, QuizDraft } from "@/lib/core/types"
 import { isPlayableQuiz } from "@/lib/core/validation"
 import { PERMISSION_DENIED } from "@/lib/core/messages"
 import { readJson, writeJson } from "./local-storage"
-import { canAcceptSubmission, normalizeDraftForWrite, normalizeStoredQuiz } from "./normalize"
-import { sortByUpdatedDesc } from "./serialize"
+import { canAcceptSubmission, normalizeDraftForWrite, normalizeStoredQuiz } from "@/lib/admin/normalize"
+import { sortByUpdatedDesc } from "@/lib/admin/serialize"
 import {
   DataError,
   type AdminSession,

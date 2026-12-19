@@ -26,8 +26,8 @@ import { auth, db } from "@/lib/data/firebase-client"
 import type { Quiz, QuizDraft } from "@/lib/core/types"
 import { isPlayableQuiz } from "@/lib/core/validation"
 import { isPermissionDenied, wrap } from "./firebase-errors"
-import { normalizeDraftForWrite, normalizeStoredQuiz } from "./normalize"
-import { sortByUpdatedDesc } from "./serialize"
+import { normalizeDraftForWrite, normalizeStoredQuiz } from "@/lib/admin/normalize"
+import { sortByUpdatedDesc } from "@/lib/admin/serialize"
 import {
   DataError,
   type AdminSession,

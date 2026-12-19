@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { AdminLoginForm } from "@/components/features/admin/admin-login-form";
+import { AdminLoginForm } from "@/components/admin/admin-login-form";
 
 export const metadata: Metadata = { title: "管理員登入" };
 
