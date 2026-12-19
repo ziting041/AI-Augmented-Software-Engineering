@@ -1,4 +1,4 @@
-import { QuizStats } from "@/components/features/admin/quiz-stats";
+import { QuizStats } from "@/components/admin/quiz-stats";
 
 export default async function QuizStatsPage({
   params,

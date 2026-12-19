@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { AdminGuard } from "@/components/features/admin/admin-guard";
+import { AdminGuard } from "@/components/admin/admin-guard";
 
 export const metadata: Metadata = { title: "管理後台" };
 

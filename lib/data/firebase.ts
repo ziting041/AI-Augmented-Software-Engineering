@@ -1,128 +1,20 @@
-import { FirebaseError } from "firebase/app"
-import {
-  onIdTokenChanged,
-  signInWithEmailAndPassword,
-  signOut,
-} from "firebase/auth"
+// 組合各領域的 Firebase 實作。submissions 實作待作答端搬移時移到 lib/player/data/。
 import {
   addDoc,
   collection,
-  deleteDoc,
-  doc,
   getCountFromServer,
-  getDoc,
-  getDocs,
-  onSnapshot,
   query,
   serverTimestamp,
-  setDoc,
-  Timestamp,
-  updateDoc,
   where,
-  type DocumentData,
 } from "firebase/firestore"
 
-import { auth, db } from "@/lib/data/firebase-client"
-import type { Quiz, QuizDraft } from "@/lib/core/types"
-import { isPlayableQuiz } from "@/lib/core/validation"
-import { isPermissionDenied, wrap } from "./firebase-errors"
-import { normalizeDraftForWrite, normalizeStoredQuiz } from "./normalize"
-import { sortByUpdatedDesc } from "./serialize"
-import {
-  DataError,
-  type AdminSession,
-  type AuthService,
-  type QuizRepository,
-  type Repositories,
-  type SubmissionRepository,
-} from "@/lib/core/contracts"
+import { firebaseAuth } from "@/lib/admin/data/auth.firebase"
+import { firebaseQuizzes } from "@/lib/admin/data/quizzes.firebase"
+import type { Repositories, SubmissionRepository } from "@/lib/core/contracts"
+import { db } from "./firebase-client"
+import { wrap } from "./firebase-errors"
 
-const QUIZZES = "quizzes"
 const SUBMISSIONS = "submissions"
-const ADMINS = "admins"
-
-function toMillis(value: unknown): number | null {
-  return value instanceof Timestamp ? value.toMillis() : null
-}
-
-function fromFirestore(id: string, data: DocumentData): Quiz {
-  return normalizeStoredQuiz(id, {
-    ...data,
-    createdAt: toMillis(data.createdAt),
-    updatedAt: toMillis(data.updatedAt),
-  })
-}
-
-/** 寫入 Firestore 的欄位；resultIds 供安全規則驗證作答結果是否合法 */
-function toFirestore(draft: QuizDraft) {
-  const normalized = normalizeDraftForWrite(draft)
-  return {
-    ...normalized,
-    resultIds: normalized.results.map((r) => r.id),
-    updatedAt: serverTimestamp(),
-  }
-}
-
-const quizzes: QuizRepository = {
-  async listPublished() {
-    try {
-      const snap = await getDocs(
-        query(collection(db, QUIZZES), where("published", "==", true)),
-      )
-      return sortByUpdatedDesc(
-        snap.docs.map((d) => fromFirestore(d.id, d.data())).filter(isPlayableQuiz),
-      )
-    } catch (error) {
-      throw wrap(error, "無法載入測驗清單")
-    }
-  },
-
-  async listAll() {
-    try {
-      const snap = await getDocs(collection(db, QUIZZES))
-      return sortByUpdatedDesc(snap.docs.map((d) => fromFirestore(d.id, d.data())))
-    } catch (error) {
-      throw wrap(error, "無法載入測驗清單")
-    }
-  },
-
-  async get(id) {
-    try {
-      const snap = await getDoc(doc(db, QUIZZES, id))
-      return snap.exists() ? fromFirestore(snap.id, snap.data()) : null
-    } catch (error) {
-      // 未發布的測驗對一般使用者而言等同不存在
-      if (isPermissionDenied(error)) return null
-      throw wrap(error, "無法載入測驗")
-    }
-  },
-
-  async create(draft) {
-    try {
-      const ref = doc(collection(db, QUIZZES))
-      await setDoc(ref, { ...toFirestore(draft), createdAt: serverTimestamp() })
-      return ref.id
-    } catch (error) {
-      throw wrap(error, "無法建立測驗")
-    }
-  },
-
-  async update(id, draft) {
-    try {
-      await updateDoc(doc(db, QUIZZES, id), toFirestore(draft))
-    } catch (error) {
-      throw wrap(error, "無法儲存測驗")
-    }
-  },
-
-  async remove(id) {
-    try {
-      await deleteDoc(doc(db, QUIZZES, id))
-    } catch (error) {
-      throw wrap(error, "無法刪除測驗")
-    }
-  },
-}
 
 const submissions: SubmissionRepository = {
   async submit(quizId, resultId) {
@@ -159,74 +51,6 @@ const submissions: SubmissionRepository = {
   },
 }
 
-const authService: AuthService = {
-  subscribe(listener) {
-    listener({ status: "loading" })
-    let latest = 0
-    let stopAdminWatch: (() => void) | undefined
-    const stopAuthWatch = onIdTokenChanged(auth, (user) => {
-      const ticket = ++latest
-      stopAdminWatch?.()
-      stopAdminWatch = undefined
-      if (!user) {
-        listener({ status: "signed-out" })
-        return
-      }
-      listener({ status: "loading" })
-      stopAdminWatch = onSnapshot(
-        doc(db, ADMINS, user.uid),
-        (snapshot) => {
-          if (ticket !== latest) return
-          const session: AdminSession = {
-            status: "signed-in",
-            email: user.email ?? "",
-            isAdmin: snapshot.exists(),
-          }
-          listener(session)
-        },
-        (error: unknown) => {
-          if (ticket !== latest) return
-          listener({
-            status: "error",
-            message: isPermissionDenied(error)
-              ? "無法確認管理員權限，請重新登入。"
-              : "無法驗證登入狀態，請檢查網路後重試。",
-          })
-        },
-      )
-    })
-    return () => {
-      latest += 1
-      stopAdminWatch?.()
-      stopAuthWatch()
-    }
-  },
-
-  async signIn(email, password) {
-    try {
-      await signInWithEmailAndPassword(auth, email, password)
-    } catch (error) {
-      const code = error instanceof FirebaseError ? error.code : ""
-      if (
-        code === "auth/invalid-credential" ||
-        code === "auth/wrong-password" ||
-        code === "auth/user-not-found" ||
-        code === "auth/invalid-email"
-      ) {
-        throw new DataError("帳號或密碼錯誤", { cause: error })
-      }
-      if (code === "auth/too-many-requests") {
-        throw new DataError("嘗試次數過多，請稍後再試", { cause: error })
-      }
-      throw new DataError("登入失敗，請稍後再試", { cause: error })
-    }
-  },
-
-  async signOut() {
-    await signOut(auth)
-  },
-}
-
 export function createFirebaseRepositories(): Repositories {
-  return { backend: "firebase", quizzes, submissions, auth: authService }
+  return { backend: "firebase", quizzes: firebaseQuizzes, submissions, auth: firebaseAuth }
 }

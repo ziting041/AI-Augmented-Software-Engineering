@@ -17,7 +17,7 @@ import { Label } from "@/components/ui/label"
 import { getRepositories } from "@/lib/data"
 import { toUserMessage } from "@/lib/core/contracts"
 import { useAdminSession, useBackend } from "@/lib/data/hooks"
-import { LOCAL_DEMO_ADMIN } from "@/lib/data/local"
+import { LOCAL_DEMO_ADMIN } from "@/lib/admin/demo-account"
 
 export function AdminLoginForm() {
   const router = useRouter()
