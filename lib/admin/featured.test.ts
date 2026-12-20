@@ -25,6 +25,12 @@ describe("精選開關", () => {
     expect(featuredHint(draft)).toBeNull()
   })
 
+  it("[AC-7.2] 未開啟精選時不顯示提示", () => {
+    const draft = updateQuizFields(createSampleQuiz(), { published: false, featured: false })
+    expect(featuredHint(draft)).toBeNull()
+    expect(featuredHint({ ...createSampleQuiz(), published: false })).toBeNull()
+  })
+
   it("[AC-7.7] 沒有精選欄位或欄位不是 boolean 時視為未精選", () => {
     const legacy = createSampleQuiz()
     expect(legacy).not.toHaveProperty("featured")

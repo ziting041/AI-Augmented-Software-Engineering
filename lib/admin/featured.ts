@@ -8,7 +8,7 @@ export function isFeatured(quiz: object): boolean {
   return (quiz as { featured?: unknown }).featured === true
 }
 
-/** 測驗未發布時，精選開關旁要顯示的提示；已發布時為 null */
+/** 測驗未發布且開啟精選時，精選開關旁要顯示的提示；其他情況為 null */
 export function featuredHint(draft: QuizDraft): string | null {
-  return draft.published ? null : FEATURED_UNPUBLISHED_HINT
+  return draft.published || !isFeatured(draft) ? null : FEATURED_UNPUBLISHED_HINT
 }
