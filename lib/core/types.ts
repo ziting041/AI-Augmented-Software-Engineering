@@ -29,6 +29,8 @@ export interface QuizDraft {
   description: string
   category: string
   published: boolean
+  /** 是否顯示在首頁精選區；未設定視為 false */
+  featured?: boolean
   results: ResultType[]
   questions: Question[]
 }

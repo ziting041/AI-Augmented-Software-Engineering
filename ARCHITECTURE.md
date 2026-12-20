@@ -97,7 +97,7 @@ scripts/                     開發工具（AC 對齊檢查、Firestore 備份�
 
 | 集合 | 擁有者 | 欄位 | 權限 |
 | ---- | ------ | ---- | ---- |
-| `quizzes/{id}` | B | title、description、category、published、results、questions、resultIds、createdAt、updatedAt | 已發布者任何人可讀；寫入與讀草稿限管理員 |
+| `quizzes/{id}` | B | title、description、category、published、featured（選填）、results、questions、resultIds、createdAt、updatedAt | 已發布者任何人可讀；寫入與讀草稿限管理員 |
 | `submissions/{id}` | A | quizId、resultId、createdAt | 任何人可新增（須指向已發布測驗的結果）；僅管理員可讀；不可修改刪除 |
 | `admins/{uid}` | B | 空文件即可，存在代表該帳號為管理員 | 本人可讀；前端不可寫，需於 Console 新增 |
 
