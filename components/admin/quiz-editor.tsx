@@ -23,7 +23,7 @@ import { getRepositories } from "@/lib/data"
 import { toUserMessage } from "@/lib/core/contracts"
 import { useRepositoryData } from "@/lib/data/hooks"
 import * as edit from "@/lib/admin/editor"
-import { featuredHint, isFeatured, type FeaturedDraft } from "@/lib/admin/featured"
+import { featuredHint, isFeatured } from "@/lib/admin/featured"
 import type { Question, QuestionType, QuizDraft } from "@/lib/core/types"
 import { LIMITS, validateQuiz } from "@/lib/core/validation"
 import { EmptyState, ErrorState, LoadingState } from "@/components/shared/status-message"
@@ -45,9 +45,9 @@ function ExistingQuizEditor({ quizId }: { quizId: string }) {
   return <QuizForm key={quizId} quizId={quizId} initial={edit.toDraft(state.data)} />
 }
 
-function QuizForm({ quizId, initial }: { quizId?: string; initial: FeaturedDraft }) {
+function QuizForm({ quizId, initial }: { quizId?: string; initial: QuizDraft }) {
   const router = useRouter()
-  const [draft, setDraft] = useState<FeaturedDraft>(initial)
+  const [draft, setDraft] = useState(initial)
   const hint = featuredHint(draft)
   const [errors, setErrors] = useState<string[]>([])
   const [saving, setSaving] = useState(false)

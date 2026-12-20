@@ -1,9 +1,8 @@
 // 讀寫資料時的正規化規則，local 與 firebase 兩個實作共用。
 // 以 Firebase 版原本的行為為準（見 docs/refactor-assessment.md 項目 2），本身不依賴 Firebase SDK：
 // 時間戳由各實作先轉成毫秒再傳入。
-import type { Quiz } from "@/lib/core/types"
+import type { Quiz, QuizDraft } from "@/lib/core/types"
 import { UNCATEGORIZED } from "@/lib/core/messages"
-import type { FeaturedDraft } from "./featured"
 
 /** 儲存層讀出的原始資料；createdAt／updatedAt 應已轉成毫秒（無法轉換時為 null） */
 export type StoredQuizData = Record<string, unknown>
@@ -24,7 +23,7 @@ function toMillisOrNull(value: unknown): number | null {
 export function normalizeStoredQuiz(
   id: string,
   raw: StoredQuizData,
-): Quiz & { featured?: boolean } {
+): Quiz {
   return {
     id,
     title: String(raw.title ?? ""),
@@ -45,7 +44,7 @@ export function normalizeStoredQuiz(
 }
 
 /** 寫入前整理草稿：標題、說明、分類去掉前後空白，其餘欄位不變，也不帶入草稿以外的欄位 */
-export function normalizeDraftForWrite(draft: FeaturedDraft): FeaturedDraft {
+export function normalizeDraftForWrite(draft: QuizDraft): QuizDraft {
   return {
     title: draft.title.trim(),
     description: draft.description.trim(),

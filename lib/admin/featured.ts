@@ -1,10 +1,5 @@
 // 精選測驗（US-7）的管理端規則。
-// TODO(#29)：lib/core/types.ts 的 QuizDraft 加上 `featured?: boolean` 後，
-// 刪掉 FeaturedDraft、改用 QuizDraft。
 import type { QuizDraft } from "@/lib/core/types"
-
-/** #29 合併前的暫時型別：QuizDraft 加上選填的精選欄位 */
-export type FeaturedDraft = QuizDraft & { featured?: boolean }
 
 export const FEATURED_UNPUBLISHED_HINT = "發布後才會出現在首頁精選"
 
