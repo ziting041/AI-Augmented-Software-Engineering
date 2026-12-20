@@ -23,6 +23,7 @@ import { getRepositories } from "@/lib/data"
 import { toUserMessage } from "@/lib/core/contracts"
 import { useRepositoryData } from "@/lib/data/hooks"
 import * as edit from "@/lib/admin/editor"
+import { featuredHint, isFeatured } from "@/lib/admin/featured"
 import type { Question, QuestionType, QuizDraft } from "@/lib/core/types"
 import { LIMITS, validateQuiz } from "@/lib/core/validation"
 import { EmptyState, ErrorState, LoadingState } from "@/components/shared/status-message"
@@ -47,6 +48,7 @@ function ExistingQuizEditor({ quizId }: { quizId: string }) {
 function QuizForm({ quizId, initial }: { quizId?: string; initial: QuizDraft }) {
   const router = useRouter()
   const [draft, setDraft] = useState(initial)
+  const hint = featuredHint(draft)
   const [errors, setErrors] = useState<string[]>([])
   const [saving, setSaving] = useState(false)
 
@@ -146,6 +148,23 @@ function QuizForm({ quizId, initial }: { quizId?: string; initial: QuizDraft }) 
             />
             發布（勾選後所有使用者都看得到）
           </Label>
+          <div className="grid gap-1">
+            <Label className="cursor-pointer">
+              <Checkbox
+                checked={isFeatured(draft)}
+                aria-describedby={hint ? "quiz-featured-hint" : undefined}
+                onCheckedChange={(featured) =>
+                  setDraft(edit.updateQuizFields(draft, { featured }))
+                }
+              />
+              精選（顯示在首頁最上方）
+            </Label>
+            {hint && (
+              <p id="quiz-featured-hint" className="pl-6 text-sm text-muted-foreground">
+                {hint}
+              </p>
+            )}
+          </div>
         </CardContent>
       </Card>
 

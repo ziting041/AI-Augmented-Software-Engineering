@@ -68,6 +68,23 @@ describe("normalizeDraftForWrite", () => {
   })
 })
 
+describe("精選欄位", () => {
+  it("[AC-7.1] 讀取與寫入時保留 boolean 的精選值", () => {
+    expect(normalizeStoredQuiz("a", storedQuiz({ featured: true })).featured).toBe(true)
+    expect(normalizeStoredQuiz("a", storedQuiz({ featured: false })).featured).toBe(false)
+    expect(normalizeDraftForWrite({ ...createSampleQuiz(), featured: true }).featured).toBe(true)
+    expect(normalizeDraftForWrite({ ...createSampleQuiz(), featured: false }).featured).toBe(false)
+  })
+
+  it("[AC-7.7] 既有資料沒有精選欄位或不是 boolean 時視為未精選，其他欄位照常讀取", () => {
+    const legacy = normalizeStoredQuiz("a", storedQuiz())
+    expect(legacy).not.toHaveProperty("featured")
+    expect(legacy.title).toBe(createSampleQuiz().title)
+    expect(normalizeStoredQuiz("a", storedQuiz({ featured: "yes" }))).not.toHaveProperty("featured")
+    expect(normalizeDraftForWrite(createSampleQuiz())).not.toHaveProperty("featured")
+  })
+})
+
 describe("messages", () => {
   it("[AC-6.1] 權限不足訊息與既有提示一致", () => {
     expect(PERMISSION_DENIED).toBe("權限不足：請確認你已用管理員帳號登入")

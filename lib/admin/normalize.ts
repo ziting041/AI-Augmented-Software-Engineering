@@ -7,6 +7,11 @@ import { UNCATEGORIZED } from "@/lib/core/messages"
 /** 儲存層讀出的原始資料；createdAt／updatedAt 應已轉成毫秒（無法轉換時為 null） */
 export type StoredQuizData = Record<string, unknown>
 
+/** featured 是 boolean 才帶入；缺少或其他型別時不帶入，視為未精選 */
+function featuredField(value: unknown): { featured?: boolean } {
+  return typeof value === "boolean" ? { featured: value } : {}
+}
+
 function toMillisOrNull(value: unknown): number | null {
   return typeof value === "number" && Number.isFinite(value) ? value : null
 }
@@ -15,7 +20,10 @@ function toMillisOrNull(value: unknown): number | null {
  * 把讀出的原始資料整理成 Quiz。
  * 分類：缺少欄位時為「未分類」；存在但不是字串時為 ""（isPlayableQuiz 不通過，目錄不顯示）。
  */
-export function normalizeStoredQuiz(id: string, raw: StoredQuizData): Quiz {
+export function normalizeStoredQuiz(
+  id: string,
+  raw: StoredQuizData,
+): Quiz {
   return {
     id,
     title: String(raw.title ?? ""),
@@ -27,6 +35,7 @@ export function normalizeStoredQuiz(id: string, raw: StoredQuizData): Quiz {
           ? UNCATEGORIZED
           : "",
     published: raw.published === true,
+    ...featuredField(raw.featured),
     results: Array.isArray(raw.results) ? raw.results : [],
     questions: Array.isArray(raw.questions) ? raw.questions : [],
     createdAt: toMillisOrNull(raw.createdAt),
@@ -41,6 +50,7 @@ export function normalizeDraftForWrite(draft: QuizDraft): QuizDraft {
     description: draft.description.trim(),
     category: draft.category.trim(),
     published: draft.published,
+    ...featuredField(draft.featured),
     results: draft.results,
     questions: draft.questions,
   }
