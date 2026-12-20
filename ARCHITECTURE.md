@@ -79,32 +79,6 @@ docs/                        協作與需求文件
 scripts/                     開發工具（AC 對齊檢查、Firestore 備份）
 ```
 
-### 遷移對照（Sprint 1）
-
-目前程式碼仍是舊結構，Sprint 1 依下表搬移。**搬移時只改位置與 import，不改行為**；全部完成後刪除本小節。
-
-| 目前位置 | 目標位置 | 任務 |
-| -------- | -------- | ---- |
-| `lib/quiz/types.ts` | `lib/core/types.ts` | ✅ S1-1（2 號） |
-| `lib/quiz/validation.ts`（＋test） | `lib/core/validation.ts` | ✅ S1-1 |
-| `lib/data/types.ts` | `lib/core/contracts.ts` | ✅ S1-1 |
-| `lib/data/messages.ts` | `lib/core/messages.ts` | ✅ S1-1 |
-| `lib/quiz/sample.ts` | `lib/core/sample.ts` | ✅ S1-1 |
-| `lib/firebase/client.ts` | `lib/data/firebase-client.ts` | ✅ S1-1 |
-| `lib/data/firebase.ts` 的 `wrap`、`isPermissionDenied` | `lib/data/firebase-errors.ts` | ✅ S1-1 |
-| `lib/data/local.ts` 的 `read`、`write` | `lib/data/local-storage.ts` | ✅ S1-1 |
-| `lib/data/single-flight.ts`（＋test） | 留在 `lib/data/` | — |
-| `components/features/site-header.tsx`、`site-footer.tsx`、`status-message.tsx` | `components/shared/` | ✅ S1-2（5 號） |
-| `lib/quiz/editor.ts`、`stats.ts`、`seeds.ts` | `lib/admin/` | ✅ S1-3（B） |
-| `lib/data/admin-access.ts`（＋test）、`normalize.ts`（＋test）、`serialize.ts` | `lib/admin/` | ✅ S1-3 |
-| `lib/data/firebase.ts`、`local.ts` 中的 quizzes、auth 實作 | `lib/admin/data/`（`lib/data/firebase.ts`、`local.ts` 改為只負責組合） | ✅ S1-3 |
-| `components/features/admin/` | `components/admin/` | ✅ S1-3 |
-| `lib/quiz/scoring.ts`、`analysis.ts`、`emblem.ts`、`keyboard.ts`、`catalog.ts`（＋test） | `lib/player/` | ✅ S1-4（A） |
-| `lib/share/result-link.ts`（＋test）、`result-card.ts` | `lib/player/` | ✅ S1-4 |
-| `lib/admin/normalize.ts` 的 `canAcceptSubmission` | `lib/player/data/` | ✅ S1-4 |
-| `lib/data/firebase.ts`、`local.ts` 中的 submissions 實作 | `lib/player/data/` | ✅ S1-4 |
-| `components/features/` 其餘檔案（`home/`、`quiz/`、`quiz-list`、`quiz-player`、`persona-emblem`） | `components/player/` | ✅ S1-4 |
-
 ## 5. 介面合約
 
 ### 5.1 Repository 介面
@@ -140,7 +114,7 @@ scripts/                     開發工具（AC 對齊檢查、Firestore 備份�
 | 目錄 | 可以 import | 不可以 import |
 | ---- | ----------- | ------------- |
 | `lib/core/` | 只有 `lib/core/` 自己 | 其他所有專案目錄 |
-| `lib/data/` | `lib/core/`；`firebase.ts`、`local.ts` 可 import 兩個領域的 `data/` 實作 | 元件 |
+| `lib/data/` | 一般檔案只 import `lib/core/`、`lib/data/` 自己；`firebase.ts`、`local.ts` 可 import `lib/core/`、`lib/data/`、兩個領域的 `data/` 實作 | 元件、一般檔案 import 領域程式 |
 | `lib/player/` | `lib/core/`、`lib/data/` 的工具 | `lib/admin/` |
 | `lib/admin/` | `lib/core/`、`lib/data/` 的工具 | `lib/player/` |
 | `components/player/` | `lib/core/`、`lib/data`（`index`、`hooks`）、`lib/player/`、`components/ui/`、`components/shared/` | `lib/admin/`、`components/admin/`、任何 `*/data/` 實作、`firebase-client` |
@@ -148,7 +122,9 @@ scripts/                     開發工具（AC 對齊檢查、Firestore 備份�
 | `components/shared/` | `lib/utils.ts`、`lib/core/`、`components/ui/` | 兩個領域 |
 | `components/ui/` | `lib/utils.ts`、`lib/core/` | 兩個領域、`components/shared/` |
 
-Sprint 1 結束後，以上規則由 ESLint（`eslint.config.mjs` 的 `no-restricted-imports`）在 CI 中強制檢查。
+測試例外：`lib/data/**/*.test.ts` 是組裝層的整合驗證，可在測試檔內直接 import 領域實作或示範帳號；其餘所有測試仍遵守相同依賴規則。
+
+以上規則由 ESLint（`eslint.config.mjs` 的 `no-restricted-imports`）在 CI 中強制檢查。
 
 ## 7. 程式慣例
 
