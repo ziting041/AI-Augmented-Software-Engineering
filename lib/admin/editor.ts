@@ -1,5 +1,6 @@
 // 測驗編輯器使用的純函式：每個函式都回傳新的 QuizDraft，不修改原物件。
 import type { Option, Question, QuestionType, QuizDraft, ResultType } from "@/lib/core/types"
+import { isFeatured } from "./featured"
 
 export function createId(): string {
   return crypto.randomUUID()
@@ -33,7 +34,10 @@ export function createEmptyQuiz(): QuizDraft {
   }
 }
 
-type DraftFields = Pick<QuizDraft, "title" | "description" | "category" | "published">
+type DraftFields = Pick<
+  Required<QuizDraft>,
+  "title" | "description" | "category" | "published" | "featured"
+>
 
 export function updateQuizFields(
   draft: QuizDraft,
@@ -181,6 +185,7 @@ export function toDraft(quiz: QuizDraft): QuizDraft {
     description: quiz.description,
     category: quiz.category,
     published: quiz.published,
+    featured: isFeatured(quiz),
     results: quiz.results,
     questions: quiz.questions,
   }
