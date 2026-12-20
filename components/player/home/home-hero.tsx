@@ -1,6 +1,6 @@
 import { ArrowDown } from "lucide-react"
 
-import { buildEmblem } from "@/lib/quiz/emblem"
+import { buildEmblem } from "@/lib/player/emblem"
 import { PersonaEmblem } from "../persona-emblem"
 
 // 封面人物：固定種子，讓首頁每次看到的都是同一位「還沒揭曉的你」

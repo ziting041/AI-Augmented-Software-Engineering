@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { QuizPlayer } from "@/components/features/quiz-player";
+import { QuizPlayer } from "@/components/player/quiz-player";
 
 export const metadata: Metadata = { title: "作答" };
 

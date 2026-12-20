@@ -6,8 +6,8 @@ import { ArrowUpRight } from "lucide-react"
 
 import { Input } from "@/components/ui/input"
 import { useRepositoryData } from "@/lib/data/hooks"
-import { filterQuizzes, listQuizCategories } from "@/lib/quiz/catalog"
-import { buildEmblem } from "@/lib/quiz/emblem"
+import { filterQuizzes, listQuizCategories } from "@/lib/player/catalog"
+import { buildEmblem } from "@/lib/player/emblem"
 import { PersonaEmblem } from "./persona-emblem"
 import { EmptyState, ErrorState, LoadingState } from "@/components/shared/status-message"
 

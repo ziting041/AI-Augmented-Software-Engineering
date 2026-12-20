@@ -5,8 +5,8 @@ import { Download, Loader2, Share2 } from "lucide-react"
 
 import { Input } from "@/components/ui/input"
 import type { Answers } from "@/lib/core/types"
-import { renderResultCard } from "@/lib/share/result-card"
-import { createResultLink } from "@/lib/share/result-link"
+import { renderResultCard } from "@/lib/player/result-card"
+import { createResultLink } from "@/lib/player/result-link"
 import type { Quiz } from "@/lib/core/types"
 
 type Status = { kind: "idle" } | { kind: "busy"; action: "download" | "share" } | { kind: "message"; text: string }

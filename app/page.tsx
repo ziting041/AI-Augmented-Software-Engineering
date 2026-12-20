@@ -1,7 +1,7 @@
-import { HomeHero } from "@/components/features/home/home-hero";
-import { HomeMarquee } from "@/components/features/home/home-marquee";
-import { HomeSteps } from "@/components/features/home/home-steps";
-import { QuizList } from "@/components/features/quiz-list";
+import { HomeHero } from "@/components/player/home/home-hero";
+import { HomeMarquee } from "@/components/player/home/home-marquee";
+import { HomeSteps } from "@/components/player/home/home-steps";
+import { QuizList } from "@/components/player/quiz-list";
 
 export default function Home() {
   return (
