@@ -5,8 +5,8 @@ import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react"
 
 import { ChoiceCheckbox, ChoiceRadio } from "@/components/ui/choice"
 import { RadioGroup } from "@/components/ui/radio-group"
-import { optionIndexFromKey, optionMarker } from "@/lib/quiz/keyboard"
-import { isQuestionAnswered } from "@/lib/quiz/scoring"
+import { optionIndexFromKey, optionMarker } from "@/lib/player/keyboard"
+import { isQuestionAnswered } from "@/lib/player/scoring"
 import type { Quiz } from "@/lib/core/types"
 import { cn } from "@/lib/utils"
 

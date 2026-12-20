@@ -1,4 +1,4 @@
-import { determineResult, isQuizComplete } from "@/lib/quiz/scoring"
+import { determineResult, isQuizComplete } from "@/lib/player/scoring"
 import type { Answers, Quiz, ResultType } from "@/lib/core/types"
 
 const MAX_RESULT_LENGTH = 32_768

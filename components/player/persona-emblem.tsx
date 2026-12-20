@@ -1,6 +1,6 @@
 import type { Ref } from "react"
 
-import type { Emblem } from "@/lib/quiz/emblem"
+import type { Emblem } from "@/lib/player/emblem"
 import { cn } from "@/lib/utils"
 
 function petalPath(length: number, width: number) {

@@ -3,7 +3,7 @@
 import { useMemo } from "react"
 import { ArrowRight } from "lucide-react"
 
-import { buildEmblem } from "@/lib/quiz/emblem"
+import { buildEmblem } from "@/lib/player/emblem"
 import type { Quiz } from "@/lib/core/types"
 import { PersonaEmblem } from "../persona-emblem"
 
