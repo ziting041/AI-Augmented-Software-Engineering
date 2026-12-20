@@ -114,13 +114,15 @@ scripts/                     開發工具（AC 對齊檢查、Firestore 備份�
 | 目錄 | 可以 import | 不可以 import |
 | ---- | ----------- | ------------- |
 | `lib/core/` | 只有 `lib/core/` 自己 | 其他所有專案目錄 |
-| `lib/data/` | `lib/core/`；`firebase.ts`、`local.ts` 可 import 兩個領域的 `data/` 實作 | 元件 |
+| `lib/data/` | 一般檔案只 import `lib/core/`、`lib/data/` 自己；`firebase.ts`、`local.ts` 可 import `lib/core/`、`lib/data/`、兩個領域的 `data/` 實作 | 元件、一般檔案 import 領域程式 |
 | `lib/player/` | `lib/core/`、`lib/data/` 的工具 | `lib/admin/` |
 | `lib/admin/` | `lib/core/`、`lib/data/` 的工具 | `lib/player/` |
 | `components/player/` | `lib/core/`、`lib/data`（`index`、`hooks`）、`lib/player/`、`components/ui/`、`components/shared/` | `lib/admin/`、`components/admin/`、任何 `*/data/` 實作、`firebase-client` |
 | `components/admin/` | 同上，把 player 換成 admin | `lib/player/`、`components/player/`、任何 `*/data/` 實作、`firebase-client` |
 | `components/shared/` | `lib/utils.ts`、`lib/core/`、`components/ui/` | 兩個領域 |
 | `components/ui/` | `lib/utils.ts`、`lib/core/` | 兩個領域、`components/shared/` |
+
+測試例外：`lib/data/**/*.test.ts` 是組裝層的整合驗證，可在測試檔內直接 import 領域實作或示範帳號；其餘所有測試仍遵守相同依賴規則。
 
 以上規則由 ESLint（`eslint.config.mjs` 的 `no-restricted-imports`）在 CI 中強制檢查。
 
