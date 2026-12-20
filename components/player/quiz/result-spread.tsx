@@ -9,7 +9,9 @@ import { buildEmblem, personaColorIndex } from "@/lib/player/emblem"
 import type { Answers, Quiz, ResultType } from "@/lib/core/types"
 import { cn } from "@/lib/utils"
 import { PersonaEmblem } from "../persona-emblem"
+import { RelatedQuizzes } from "./related-quizzes"
 import { ResultActions } from "./result-actions"
+import { SectionLabel } from "./section-label"
 
 const pad = (n: number) => String(n).padStart(2, "0")
 const percent = (share: number) => `${Math.round(share * 100)}%`
@@ -278,15 +280,9 @@ export function ResultSpread({
           </div>
         </div>
       </section>
-    </article>
-  )
-}
 
-function SectionLabel({ en, zh }: { en: string; zh: string }) {
-  return (
-    <h2 className="flex items-baseline gap-3 border-b-2 border-ink pb-2">
-      <span className="font-serif text-2xl font-black">{zh}</span>
-      <span className="font-display text-lg italic text-ink-soft font-wonk">{en}</span>
-    </h2>
+      {/* ===== 同類型的測驗 ===== */}
+      <RelatedQuizzes quiz={quiz} />
+    </article>
   )
 }
