@@ -29,6 +29,14 @@ function quizData(published: boolean) {
   }
 }
 
+function quizCreationData() {
+  return {
+    ...quizData(true),
+    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+  }
+}
+
 async function expectPermissionDenied(action: Promise<unknown>) {
   await expect(action).rejects.toMatchObject({ code: "permission-denied" })
 }
@@ -205,5 +213,59 @@ describe("Firestore 管理員權限規則", () => {
     await created.delete()
 
     await expect(created.get()).resolves.toMatchObject({ exists: false })
+  })
+})
+
+describe("Firestore 精選測驗欄位規則", () => {
+  it("管理員可建立 featured 為 true 的測驗", async () => {
+    const db = testEnv.authenticatedContext(adminUid).firestore()
+
+    await expect(
+      db.doc("quizzes/featured-true").set({
+        ...quizCreationData(),
+        featured: true,
+      }),
+    ).resolves.toBeUndefined()
+  })
+
+  it("管理員可建立 featured 為 false 的測驗", async () => {
+    const db = testEnv.authenticatedContext(adminUid).firestore()
+
+    await expect(
+      db.doc("quizzes/featured-false").set({
+        ...quizCreationData(),
+        featured: false,
+      }),
+    ).resolves.toBeUndefined()
+  })
+
+  it("管理員可建立未設定 featured 的測驗", async () => {
+    const db = testEnv.authenticatedContext(adminUid).firestore()
+
+    await expect(
+      db.doc("quizzes/without-featured").set(quizCreationData()),
+    ).resolves.toBeUndefined()
+  })
+
+  it("管理員不能將 featured 設為非布林值", async () => {
+    const db = testEnv.authenticatedContext(adminUid).firestore()
+
+    await expectPermissionDenied(
+      db.doc("quizzes/invalid-featured").set({
+        ...quizCreationData(),
+        featured: "yes",
+      }),
+    )
+  })
+
+  it("非管理員不能建立含 featured 的測驗", async () => {
+    const db = testEnv.authenticatedContext("regular-user").firestore()
+
+    await expectPermissionDenied(
+      db.doc("quizzes/unauthorized-featured").set({
+        ...quizCreationData(),
+        featured: true,
+      }),
+    )
   })
 })
