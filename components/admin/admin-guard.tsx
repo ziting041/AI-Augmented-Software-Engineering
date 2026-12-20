@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation"
 
 import { Button, buttonVariants } from "@/components/ui/button"
 import { getRepositories } from "@/lib/data"
-import { resolveAdminAccess } from "@/lib/data/admin-access"
+import { resolveAdminAccess } from "@/lib/admin/admin-access"
 import { useAdminSession } from "@/lib/data/hooks"
 import { EmptyState, ErrorState, LoadingState } from "@/components/shared/status-message"
 

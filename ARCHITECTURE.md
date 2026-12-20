@@ -95,13 +95,13 @@ scripts/                     開發工具（AC 對齊檢查、Firestore 備份�
 | `lib/data/local.ts` 的 `read`、`write` | `lib/data/local-storage.ts` | ✅ S1-1 |
 | `lib/data/single-flight.ts`（＋test） | 留在 `lib/data/` | — |
 | `components/features/site-header.tsx`、`site-footer.tsx`、`status-message.tsx` | `components/shared/` | ✅ S1-2（5 號） |
-| `lib/quiz/editor.ts`、`stats.ts`、`seeds.ts` | `lib/admin/` | S1-3（B） |
-| `lib/data/admin-access.ts`（＋test）、`normalize.ts`（＋test）、`serialize.ts` | `lib/admin/` | S1-3 |
-| `lib/data/firebase.ts`、`local.ts` 中的 quizzes、auth 實作 | `lib/admin/data/`（`lib/data/firebase.ts`、`local.ts` 改為只負責組合） | S1-3 |
-| `components/features/admin/` | `components/admin/` | S1-3 |
+| `lib/quiz/editor.ts`、`stats.ts`、`seeds.ts` | `lib/admin/` | ✅ S1-3（B） |
+| `lib/data/admin-access.ts`（＋test）、`normalize.ts`（＋test）、`serialize.ts` | `lib/admin/` | ✅ S1-3 |
+| `lib/data/firebase.ts`、`local.ts` 中的 quizzes、auth 實作 | `lib/admin/data/`（`lib/data/firebase.ts`、`local.ts` 改為只負責組合） | ✅ S1-3 |
+| `components/features/admin/` | `components/admin/` | ✅ S1-3 |
 | `lib/quiz/scoring.ts`、`analysis.ts`、`emblem.ts`、`keyboard.ts`、`catalog.ts`（＋test） | `lib/player/` | S1-4（A） |
 | `lib/share/result-link.ts`（＋test）、`result-card.ts` | `lib/player/` | S1-4 |
-| `lib/data/normalize.ts` 的 `canAcceptSubmission` | `lib/player/data/` | S1-4 |
+| `lib/admin/normalize.ts` 的 `canAcceptSubmission` | `lib/player/data/` | S1-4 |
 | `lib/data/firebase.ts`、`local.ts` 中的 submissions 實作 | `lib/player/data/` | S1-4 |
 | `components/features/` 其餘檔案（`home/`、`quiz/`、`quiz-list`、`quiz-player`、`persona-emblem`） | `components/player/` | S1-4 |
 

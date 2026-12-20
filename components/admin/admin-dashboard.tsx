@@ -10,7 +10,7 @@ import { Card, CardAction, CardDescription, CardHeader, CardTitle } from "@/comp
 import { getRepositories } from "@/lib/data"
 import { toUserMessage } from "@/lib/core/contracts"
 import { useRepositoryData } from "@/lib/data/hooks"
-import { missingSeedQuizzes } from "@/lib/quiz/seeds"
+import { missingSeedQuizzes } from "@/lib/admin/seeds"
 import type { Quiz } from "@/lib/core/types"
 import { EmptyState, ErrorState, LoadingState } from "@/components/shared/status-message"
 
