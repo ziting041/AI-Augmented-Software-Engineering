@@ -1,8 +1,9 @@
 "use client"
 
-import { useState } from "react"
+import { useMemo, useState } from "react"
 import Link from "next/link"
-import { BarChart3, Eye, Pencil, Plus, Trash2, Wand2 } from "lucide-react"
+import { useRouter } from "next/navigation"
+import { BarChart3, Copy, Eye, Pencil, Plus, Trash2, Wand2 } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button, buttonVariants } from "@/components/ui/button"
@@ -10,6 +11,7 @@ import { Card, CardAction, CardDescription, CardHeader, CardTitle } from "@/comp
 import { getRepositories } from "@/lib/data"
 import { toUserMessage } from "@/lib/core/contracts"
 import { useRepositoryData } from "@/lib/data/hooks"
+import { createQuizCopier } from "@/lib/admin/copy"
 import { missingSeedQuizzes } from "@/lib/admin/seeds"
 import type { Quiz } from "@/lib/core/types"
 import { EmptyState, ErrorState, LoadingState } from "@/components/shared/status-message"
@@ -19,6 +21,17 @@ export function AdminDashboard() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
+  const [copyingId, setCopyingId] = useState<string | null>(null)
+  const router = useRouter()
+  const copier = useMemo(
+    () =>
+      createQuizCopier({
+        get: async (id) => (await getRepositories()).quizzes.get(id),
+        create: async (draft) => (await getRepositories()).quizzes.create(draft),
+      }),
+    [],
+  )
+  const locked = busy || copyingId !== null
 
   async function run(action: () => Promise<unknown>, fallback: string) {
     setBusy(true)
@@ -50,6 +63,24 @@ export function AdminDashboard() {
     }, "無法匯入範例測驗")
   }
 
+  /** 複製成功後進入新測驗的編輯頁；進行中再按會被忽略 */
+  async function copy(quiz: Quiz) {
+    if (copier.busy) return
+    setError(null)
+    setNotice(null)
+    setCopyingId(quiz.id)
+    try {
+      const newId = await copier.copy(quiz.id)
+      if (newId) {
+        router.push(`/admin/quizzes/${newId}`)
+        return
+      }
+    } catch (err) {
+      setError(toUserMessage(err, "無法複製測驗，請稍後再試"))
+    }
+    setCopyingId(null)
+  }
+
   function remove(quiz: Quiz) {
     if (!window.confirm(`確定要刪除「${quiz.title}」嗎？此動作無法復原。`)) return
     return run(
@@ -63,7 +94,7 @@ export function AdminDashboard() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="font-serif text-3xl font-black">測驗管理</h1>
         <div className="flex gap-2">
-          <Button variant="outline" onClick={importSamples} disabled={busy}>
+          <Button variant="outline" onClick={importSamples} disabled={locked}>
             <Wand2 data-icon="inline-start" aria-hidden />
             匯入範例測驗
           </Button>
@@ -142,7 +173,19 @@ export function AdminDashboard() {
                     <Button
                       variant="ghost"
                       size="icon-sm"
-                      disabled={busy}
+                      disabled={locked}
+                      onClick={() => copy(quiz)}
+                      aria-label={
+                        copyingId === quiz.id ? `正在複製「${quiz.title}」` : `複製「${quiz.title}」`
+                      }
+                      title={copyingId === quiz.id ? "複製中…" : "複製"}
+                    >
+                      <Copy aria-hidden />
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="icon-sm"
+                      disabled={locked}
                       onClick={() => remove(quiz)}
                       aria-label={`刪除「${quiz.title}」`}
                       title="刪除"
