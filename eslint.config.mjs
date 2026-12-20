@@ -9,43 +9,84 @@ const eslintConfig = defineConfig([
     files: ["lib/core/**/*.{ts,tsx}"],
     rules: {
       "no-restricted-imports": ["error", {
-        patterns: [{
-          regex: "^@/",
-          message: "ARCHITECTURE.md §6：lib/core/ 只能 import lib/core/ 自己，不可 import 其他專案目錄。",
-        }],
+        patterns: [
+          {
+            regex: "^@/(?!lib/core(?:/|$))",
+            message: "ARCHITECTURE.md §6：lib/core/ 只能 import lib/core/ 自己，不可 import 其他專案目錄。",
+          },
+          {
+            regex: "^\\.\\./",
+            message: "ARCHITECTURE.md §6：lib/core/ 只能 import lib/core/ 自己，不可用相對路徑跳出目錄。",
+          },
+        ],
       }],
     },
   },
   {
-    files: ["lib/player/**/*.{ts,tsx}"],
+    files: ["lib/player/**/*.ts", "lib/player/**/*.tsx"],
     rules: {
       "no-restricted-imports": ["error", {
-        patterns: [{
-          regex: "^@/lib/admin(?:/|$)",
-          message: "ARCHITECTURE.md §6：作答端不得 import 管理端 lib/admin/。",
-        }],
+        patterns: [
+          {
+            regex: "^@/lib/admin(?:/|$)",
+            message: "ARCHITECTURE.md §6：作答端不得 import 管理端 lib/admin/。",
+          },
+          {
+            regex: "^\\.\\./admin(?:/|$)",
+            message: "ARCHITECTURE.md §6：作答端不得用相對路徑 import 管理端 lib/admin/。",
+          },
+        ],
       }],
     },
   },
   {
-    files: ["lib/admin/**/*.{ts,tsx}"],
+    files: ["lib/admin/**/*.ts", "lib/admin/**/*.tsx"],
     rules: {
       "no-restricted-imports": ["error", {
-        patterns: [{
-          regex: "^@/lib/player(?:/|$)",
-          message: "ARCHITECTURE.md §6：管理端不得 import 作答端 lib/player/。",
-        }],
+        patterns: [
+          {
+            regex: "^@/lib/player(?:/|$)",
+            message: "ARCHITECTURE.md §6：管理端不得 import 作答端 lib/player/。",
+          },
+          {
+            regex: "^\\.\\./player(?:/|$)",
+            message: "ARCHITECTURE.md §6：管理端不得用相對路徑 import 作答端 lib/player/。",
+          },
+        ],
       }],
     },
   },
   {
-    files: ["lib/data/**/*.{ts,tsx}"],
+    files: ["lib/data/**/*.ts", "lib/data/**/*.tsx"],
     rules: {
       "no-restricted-imports": ["error", {
-        patterns: [{
-          regex: "^@/components/",
-          message: "ARCHITECTURE.md §6：lib/data/ 是組裝層，不可被元件或直接反向依賴；請從元件透過 lib/data/index.ts 或 hooks 存取資料。",
-        }],
+        patterns: [
+          {
+            regex: "^@/components/",
+            message: "ARCHITECTURE.md §6：lib/data/ 不可 import 元件。",
+          },
+          {
+            regex: "^@/lib/(?!core(?:/|$)|data(?:/|$))",
+            message: "ARCHITECTURE.md §6：一般 lib/data/ 檔案只能 import lib/core/；領域實作只能由 firebase.ts、local.ts 組合。",
+          },
+          {
+            regex: "^\\.\\./(?!data(?:/|$)|core(?:/|$))",
+            message: "ARCHITECTURE.md §6：一般 lib/data/ 檔案不得用相對路徑 import 領域程式。",
+          },
+        ],
+      }],
+    },
+  },
+  {
+    files: ["lib/data/firebase.ts", "lib/data/local.ts"],
+    rules: {
+      "no-restricted-imports": ["error", {
+        patterns: [
+          {
+            regex: "^@/components/",
+            message: "ARCHITECTURE.md §6：lib/data/ 組裝點不可 import 元件。",
+          },
+        ],
       }],
     },
   },
@@ -55,8 +96,9 @@ const eslintConfig = defineConfig([
       "no-restricted-imports": ["error", {
         patterns: [
           { regex: "^@/(?:lib/admin(?:/|$)|components/admin(?:/|$))", message: "ARCHITECTURE.md §6：作答端元件不得 import 管理端程式或元件。" },
-          { regex: "^@/(?:lib/player/data(?:/|$)|lib/admin/data(?:/|$)|lib/data/(?:local|firebase)(?:/|$)|lib/data/firebase-client(?:/|$))", message: "ARCHITECTURE.md §6：作答端元件不得直接 import data 實作或 Firebase；請透過 lib/data/index.ts、hooks 或既有介面取得資料。" },
+          { regex: "^@/lib/data/(?!index$|hooks$)", message: "ARCHITECTURE.md §6：作答端元件只能 import lib/data/index.ts 或 lib/data/hooks.ts，不可直接 import data 實作或工具。" },
           { regex: "^firebase(?:/|$)", message: "ARCHITECTURE.md §6：元件不得直接 import Firebase SDK；請透過 lib/data/index.ts 或 hooks 取得資料。" },
+          { regex: "^\\.\\./(?:admin|data|player/data)(?:/|$)", message: "ARCHITECTURE.md §6：作答端元件不得用相對路徑跳到管理端或直接 import data 實作。" },
         ],
       }],
     },
@@ -67,8 +109,9 @@ const eslintConfig = defineConfig([
       "no-restricted-imports": ["error", {
         patterns: [
           { regex: "^@/(?:lib/player(?:/|$)|components/player(?:/|$))", message: "ARCHITECTURE.md §6：管理端元件不得 import 作答端程式或元件。" },
-          { regex: "^@/(?:lib/admin/data(?:/|$)|lib/player/data(?:/|$)|lib/data/(?:local|firebase)(?:/|$)|lib/data/firebase-client(?:/|$))", message: "ARCHITECTURE.md §6：管理端元件不得直接 import data 實作或 Firebase；請透過 lib/data/index.ts、hooks 或既有介面取得資料。" },
+          { regex: "^@/lib/data/(?!index$|hooks$)", message: "ARCHITECTURE.md §6：管理端元件只能 import lib/data/index.ts 或 lib/data/hooks.ts，不可直接 import data 實作或工具。" },
           { regex: "^firebase(?:/|$)", message: "ARCHITECTURE.md §6：元件不得直接 import Firebase SDK；請透過 lib/data/index.ts 或 hooks 取得資料。" },
+          { regex: "^\\.\\./(?:player|data|admin/data)(?:/|$)", message: "ARCHITECTURE.md §6：管理端元件不得用相對路徑跳到作答端或直接 import data 實作。" },
         ],
       }],
     },
@@ -78,8 +121,9 @@ const eslintConfig = defineConfig([
     rules: {
       "no-restricted-imports": ["error", {
         patterns: [
-          { regex: "^@/lib/(?:player|admin)(?:/|$)", message: "ARCHITECTURE.md §6：共用元件不得 import 作答端或管理端程式。" },
-          { regex: "^@/lib/(?:player|admin)/data(?:/|$)", message: "ARCHITECTURE.md §6：共用元件不得 import 領域 data 實作。" },
+          { regex: "^@/(?!lib/utils$|lib/core(?:/|$)|components/ui(?:/|$))", message: "ARCHITECTURE.md §6：共用元件只能 import lib/utils.ts、lib/core/ 或 components/ui/。" },
+          { regex: "^firebase(?:/|$)", message: "ARCHITECTURE.md §6：共用元件不得直接 import Firebase SDK。" },
+          { regex: "^\\.\\./(?:player|admin|data)(?:/|$)", message: "ARCHITECTURE.md §6：共用元件不得用相對路徑 import 領域或 data 程式。" },
         ],
       }],
     },
@@ -89,10 +133,17 @@ const eslintConfig = defineConfig([
     rules: {
       "no-restricted-imports": ["error", {
         patterns: [
-          { regex: "^@/components/shared(?:/|$)", message: "ARCHITECTURE.md §6：components/ui/ 不可反向 import components/shared/；共用元件可使用 UI 元件。" },
-          { regex: "^@/lib/(?:player|admin)(?:/|$)", message: "ARCHITECTURE.md §6：UI 元件不得 import 作答端或管理端程式。" },
+          { regex: "^@/(?!lib/utils$|lib/core(?:/|$))", message: "ARCHITECTURE.md §6：components/ui/ 只能 import lib/utils.ts 或 lib/core/。" },
+          { regex: "^firebase(?:/|$)", message: "ARCHITECTURE.md §6：UI 元件不得直接 import Firebase SDK。" },
+          { regex: "^\\.\\./", message: "ARCHITECTURE.md §6：UI 元件不得用相對路徑跳出允許範圍。" },
         ],
       }],
+    },
+  },
+  {
+    files: ["**/*.test.ts", "**/*.test.tsx"],
+    rules: {
+      "no-restricted-imports": "off",
     },
   },
   // Override default ignores of eslint-config-next.
