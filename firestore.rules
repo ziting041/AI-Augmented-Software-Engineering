@@ -19,7 +19,7 @@ service cloud.firestore {
         && data.description is string && data.description.size() <= 1000
         && data.category is string && data.category.size() > 0 && data.category.size() <= 40
         && data.published is bool
-        && (!('featured' in data) || data.featured is bool)
+        && data.get('featured', false) is bool
         && data.results is list && data.results.size() >= 2 && data.results.size() <= 20
         && data.resultIds is list && data.resultIds.size() == data.results.size()
         && data.questions is list && data.questions.size() >= 1 && data.questions.size() <= 50
